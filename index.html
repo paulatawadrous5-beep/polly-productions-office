@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polly Productions — مكتب الاستوديو</title>
+<style>
+  :root{
+    --cream:#FDF3E3; --coral:#FF7F6B; --green:#2E6B4F; --blue:#7FA8C9;
+    --teal:#2E8B8B; --yellow:#FFC94D; --gold:#E8B86D; --ink:#2b2b2b; --muted:#7a6a58;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;text-align:center;padding:22px 14px 16px;position:relative}
+  header h1{margin:0;font-size:2rem;letter-spacing:1px}
+  header p{margin:4px 0 0;opacity:.92}
+  .invite-btn{display:inline-block;margin-top:12px;background:#25D366;color:#fff;border:none;border-radius:999px;padding:10px 20px;font-size:1rem;font-weight:700;cursor:pointer}
+  .invite-btn:hover{filter:brightness(1.07)}
+  main{max-width:1080px;margin:0 auto;padding:16px}
+  section{background:#fff;border:2px solid #f0e2c8;border-radius:16px;padding:16px;margin-bottom:18px}
+  section h2{margin:0 0 10px;color:var(--green);font-size:1.3rem}
+  .hint{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+
+  /* ===== Office scene ===== */
+  .office-scene{position:relative;background:linear-gradient(#ffe9c9,#ffd9a0);border-radius:14px;min-height:260px;padding:18px;display:flex;gap:26px;justify-content:center;align-items:flex-end;overflow:hidden}
+  .desk-area{text-align:center;position:relative}
+  .desk{width:210px;height:16px;background:#8b5a2b;border-radius:6px;margin:0 auto}
+  .desk-legs{width:190px;height:60px;margin:0 auto;background:repeating-linear-gradient(90deg,#a06a35 0 12px,#8b5a2b 12px 24px);border-radius:0 0 6px 6px}
+  .person{position:relative;width:110px;margin:0 auto}
+  .person .head{width:56px;height:56px;border-radius:50%;margin:0 auto;position:relative;background:#f2c89b;border:3px solid #3332}
+  .person .head::before,.person .head::after{content:"";position:absolute;top:24px;width:7px;height:7px;border-radius:50%;background:#222}
+  .person .head::before{right:14px}.person .head::after{left:14px}
+  .person .hair{position:absolute;top:-4px;right:4px;left:4px;height:22px;background:#3a2a1a;border-radius:50% 50% 40% 40%}
+  .person .body{width:96px;height:64px;margin:-4px auto 0;border-radius:18px 18px 8px 8px;position:relative}
+  .paul .body{background:var(--green)}
+  .luna .body{background:#b678c9}
+  .luna .hair{background:#4a2a4a;height:30px}
+  .john .body{background:#3f6fb5}
+  .name-tag{display:inline-block;background:#fff;border:1px solid #ddd;border-radius:999px;padding:2px 12px;font-weight:700;margin-top:6px}
+  .role-tag{font-size:.85rem;color:var(--muted)}
+  .laptop-mini{width:64px;height:44px;margin:6px auto 0;position:relative}
+  .laptop-mini .scr{width:64px;height:40px;background:#223;border:3px solid #555;border-radius:5px 5px 0 0;background:linear-gradient(135deg,#9fd8ff,#2E8B8B)}
+  .laptop-mini .base{width:78px;height:7px;background:#666;border-radius:3px;margin-right:-7px}
+  .massage-btn{background:var(--coral);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:10px}
+  .massage-btn:hover{filter:brightness(1.05)}
+  .speech{position:absolute;bottom:100%;right:50%;transform:translateX(50%);background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px 12px;font-weight:700;white-space:nowrap;display:none;z-index:5;box-shadow:0 4px 12px #0002}
+  .speech.show{display:block;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateX(50%) translateY(8px)}to{opacity:1;transform:translateX(50%) translateY(0)}}
+  .hearts{position:absolute;top:10px;right:46%;font-size:1.4rem;display:none;z-index:6}
+  .hearts.show{display:block;animation:floatUp 2.4s ease infinite}
+  @keyframes floatUp{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+  .hands{position:absolute;top:58px;width:100%;display:none;justify-content:center;gap:14px;z-index:4}
+  .hands.show{display:flex}
+  .hands span{width:26px;height:26px;border-radius:50%;background:#f2c89b;border:2px solid #b98a5a;animation:knead 1s ease-in-out infinite alternate}
+  .hands span:last-child{animation-delay:.5s}
+  @keyframes knead{from{transform:translateY(0)}to{transform:translateY(10px)}}
+  .office-scene.massaging-boss .luna-fig{transform:translateX(58px) rotate(4deg);transition:transform .6s}
+  .office-scene.massaging-boss .luna-fig .body{transform:rotate(-8deg)}
+  .office-scene.massaging-guest .luna-fig{transform:translateX(-58px) rotate(-4deg);transition:transform .6s}
+  .office-scene.massaging-guest .luna-fig .body{transform:rotate(8deg)}
+  .luna-fig{transition:transform .6s}
+  .guest-chair{display:none}
+  .guest-chair.show{display:block}
+
+  /* ===== Team room ===== */
+  .room{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:760px){.room{grid-template-columns:repeat(2,1fr)}}
+  .seat{background:linear-gradient(#fff,#fff8ea);border:2px solid #ecd9ae;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;position:relative;transition:transform .15s,border-color .15s}
+  .seat:hover{transform:translateY(-3px);border-color:var(--coral)}
+  .seat .avatar{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:#fff}
+  .seat .sname{font-weight:800}
+  .seat .stitle{font-size:.85rem;color:var(--muted)}
+  .seat .status{position:absolute;top:8px;left:8px;width:11px;height:11px;border-radius:50%;background:#37c24a;border:2px solid #fff}
+  .seat .status.break{background:var(--yellow)}
+  .seat .bubble{position:absolute;bottom:calc(100% + 6px);right:50%;transform:translateX(50%);background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px 10px;font-size:.85rem;font-weight:700;white-space:nowrap;display:none;z-index:8;box-shadow:0 4px 12px #0002}
+  .seat .bubble.show{display:block;animation:pop .3s ease}
+  .tour-focus{outline:4px solid var(--yellow) !important;outline-offset:3px;animation:focusPulse 1s ease-in-out infinite}
+  @keyframes focusPulse{0%,100%{box-shadow:0 0 0 0 #ffc94d88}50%{box-shadow:0 0 0 12px #ffc94d00}}
+
+  /* ===== Chat ===== */
+  .chat-wrap{display:flex;flex-direction:column;height:420px}
+  .chat-log{flex:1;overflow-y:auto;border:1px solid #eee;border-radius:12px;padding:10px;background:#fffdf6;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:.95rem}
+  .msg .who{display:block;font-size:.75rem;font-weight:800;opacity:.75}
+  .msg.them{background:#eef6ff;align-self:flex-start;border-bottom-right-radius:4px}
+  .msg.boss{background:#ffe3de;align-self:flex-end;border-bottom-left-radius:4px}
+  .msg.sys{background:#f3ead6;align-self:center;font-size:.85rem;color:var(--muted);max-width:95%;text-align:center}
+  .chat-input{display:flex;gap:8px;margin-top:10px}
+  .chat-input input{flex:1;padding:11px;border:2px solid #e5d5ae;border-radius:999px;font-size:1rem;font-family:inherit}
+  .chat-input button{background:var(--green);color:#fff;border:none;border-radius:999px;padding:0 22px;font-weight:700;cursor:pointer}
+  .chat-hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+  /* ===== Tour bar ===== */
+  .tour-bar{position:fixed;right:0;left:0;bottom:0;background:#fff;border-top:3px solid var(--coral);box-shadow:0 -6px 24px #0003;padding:12px 16px;z-index:50;display:none}
+  .tour-bar.show{display:block}
+  .tour-inner{max-width:900px;margin:0 auto}
+  .tour-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .tour-step{font-weight:800;color:var(--green);background:#eafaf0;border-radius:999px;padding:3px 12px;white-space:nowrap}
+  .tour-progress{height:8px;background:#f0e2c8;border-radius:99px;overflow:hidden;margin:8px 0}
+  .tour-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--yellow));width:0%;transition:width .4s}
+  .tour-instruction{font-size:1.15rem;font-weight:700;margin:4px 0 10px}
+  .tour-btn{border:none;border-radius:12px;padding:12px 20px;font-size:1.05rem;font-weight:800;cursor:pointer}
+  .tour-btn.primary{background:var(--coral);color:#fff;width:100%;min-height:56px;animation:nextPulse 1.6s ease-in-out infinite}
+  @keyframes nextPulse{0%,100%{box-shadow:0 0 0 0 #ff7f6b66}50%{box-shadow:0 0 0 10px #ff7f6b00}}
+  .tour-btn.ghost{background:#f3ead6;color:var(--ink)}
+  .tour-row{display:flex;gap:8px;flex-wrap:wrap}
+  .tour-row .tour-btn{flex:1}
+  .tour-help-float{position:fixed;left:14px;bottom:110px;z-index:60;background:var(--yellow);border:2px solid #d9a400;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;display:none;box-shadow:0 4px 14px #0003}
+  .tour-help-float.show{display:block}
+  .drink-row,.massage-row{display:none;gap:8px;margin-bottom:10px}
+  .drink-row.show,.massage-row.show{display:flex}
+  .drink-row .tour-btn,.massage-row .tour-btn{flex:1}
+  .drink-btn{background:#fff;border:2px solid var(--teal);color:var(--teal)}
+  .drink-btn.picked{background:var(--teal);color:#fff}
+  .toast{position:fixed;top:16px;right:50%;transform:translateX(50%);background:#333;color:#fff;padding:10px 18px;border-radius:999px;z-index:100;display:none;font-weight:700}
+  .toast.show{display:block}
+
+  /* ===== Guest (visitor) mode ===== */
+  .guest-banner{display:none;background:linear-gradient(90deg,var(--coral),var(--yellow));color:#fff;text-align:center;padding:12px 14px;font-weight:800;font-size:1.05rem}
+  .guest-banner.show{display:block}
+  .guest-banner .guest-chip{display:inline-block;background:#fff;color:var(--coral);border-radius:999px;padding:2px 12px;margin-inline-start:8px;font-weight:800}
+  .tour-guest-chip{display:none;background:var(--yellow);border-radius:999px;padding:3px 12px;font-weight:800;white-space:nowrap}
+  .tour-guest-chip.show{display:inline-block}
+
+  /* ===== Modal / gate ===== */
+  .overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+  .overlay.show{display:flex}
+  .card{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px;text-align:center;position:relative}
+  .card h3{margin:0 0 4px;color:var(--green)}
+  .card .x{position:absolute;top:10px;left:12px;border:none;background:none;font-size:1.4rem;cursor:pointer}
+  .card input{width:100%;padding:12px;border:2px solid #e5d5ae;border-radius:12px;font-size:1.1rem;text-align:center;font-family:inherit;margin:10px 0}
+  .big-btn{background:var(--green);color:#fff;border:none;border-radius:12px;padding:13px 26px;font-size:1.1rem;font-weight:800;cursor:pointer;width:100%}
+
+  /* ===== Break room / pipeline / stats ===== */
+  .break-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+  @media(max-width:760px){.break-grid{grid-template-columns:repeat(2,1fr)}}
+  .break-item{background:#fff8ea;border:2px solid #ecd9ae;border-radius:14px;padding:14px 8px}
+  .break-item .ic{font-size:2rem}
+  .break-item b{display:block;margin-top:4px}
+  .pipe{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .pipe span{background:var(--green);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem}
+  .pipe i{color:var(--coral);font-style:normal;font-weight:800;align-self:center}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .stat{background:#fff8ea;border:2px solid #ecd9ae;border-radius:14px;padding:10px 22px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--green)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 90px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Polly Productions</h1>
+  <p>استوديو قناة Between Us — قصص متحركة عن آدم وليلى</p>
+  <button class="invite-btn" id="inviteBtn">ادعُ صاحبك على واتساب</button>
+</header>
+<div class="guest-banner" id="guestBanner"></div>
+<main>
+
+  <!-- ===== Manager's office ===== -->
+  <section id="officeSection">
+    <h2>مكتب المدير</h2>
+    <p class="hint">بولبول صاحب الشركة، ولونا سكرتيرته جنبه. دوس على زرار المساج وخلي لونا تدلّعه.</p>
+    <div class="office-scene" id="officeScene">
+      <div class="desk-area">
+        <div class="person paul" id="paulFig">
+          <div class="speech" id="paulSpeech"></div>
+          <div class="hearts" id="paulHearts">♥ ♥ ♥</div>
+          <div class="hands" id="paulHands"><span></span><span></span></div>
+          <div class="head"><div class="hair"></div></div>
+          <div class="body"></div>
+          <div class="laptop-mini"><div class="scr"></div><div class="base"></div></div>
+          <div class="name-tag">بولبول</div>
+          <div class="role-tag">صاحب الشركة — المدير الكبير</div>
+        </div>
+        <div class="desk"></div><div class="desk-legs"></div>
+        <button class="massage-btn" id="bossMassageBtn">لونا — مساج للمدير</button>
+      </div>
+      <div class="desk-area luna-fig" id="lunaFig">
+        <div class="person luna">
+          <div class="speech" id="lunaSpeech"></div>
+          <div class="head"><div class="hair"></div></div>
+          <div class="body"></div>
+          <div class="name-tag">لونا</div>
+          <div class="role-tag">سكرتيرة المدير</div>
+        </div>
+        <div class="desk"></div><div class="desk-legs"></div>
+      </div>
+      <div class="desk-area guest-chair" id="guestChair">
+        <div class="person john" id="johnFig">
+          <div class="speech" id="johnSpeech"></div>
+          <div class="hearts" id="johnHearts">♥ ♥ ♥</div>
+          <div class="hands" id="johnHands"><span></span><span></span></div>
+          <div class="head"><div class="hair"></div></div>
+          <div class="body"></div>
+          <div class="name-tag" id="guestNameTag">جون</div>
+          <div class="role-tag">ضيف الشرف</div>
+        </div>
+        <div class="desk"></div><div class="desk-legs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Team room ===== -->
+  <section id="roomSection">
+    <h2>الأوضة المفتوحة — الفريق كله</h2>
+    <p class="hint">كل واحد شغال على اللابتوب بتاعه. دوس على أي حد عشان تشوف بطاقته.</p>
+    <div class="room" id="roomGrid"></div>
+  </section>
+
+  <!-- ===== Team chat ===== -->
+  <section id="chatSection">
+    <h2>شات الفريق</h2>
+    <p class="hint">الفريق بيتكلم مع بعضه هنا. وانت كمدير تقدر تكتب أي حاجة — حد منهم هيرد عليك في ثانية أو اتنين.</p>
+    <div class="chat-wrap">
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-input">
+        <input id="bossInput" type="text" placeholder="اكتب حاجة للفريق... (جرّب تنادي حد باسمه)" autocomplete="off">
+        <button id="bossSend">ابعت</button>
+      </div>
+      <div class="chat-hint">جرّب: "يا سام القصة عاملة إيه؟" أو "لونا عايز قهوة" أو "أحسن وقت للنشر إمتى؟"</div>
+    </div>
+  </section>
+
+  <!-- ===== Break room ===== -->
+  <section id="breakSection">
+    <h2>أوضة الاستراحة</h2>
+    <div class="break-grid">
+      <div class="break-item"><div class="ic">🏓</div><b>بنج بونج</b><span>ترابيزة جاهزة للتحدي</span></div>
+      <div class="break-item"><div class="ic">🎮</div><b>بلايستيشن</b><span>استراحة سريعة بين الأفلام</span></div>
+      <div class="break-item"><div class="ic">🛋️</div><b>كنب مريح</b><span>اقعد وريّح دماغك</span></div>
+      <div class="break-item"><div class="ic">☕</div><b>قهوة وشاي</b><span>لونا بتجهزهم على طول</span></div>
+    </div>
+  </section>
+
+  <!-- ===== Pipeline + stats ===== -->
+  <section id="pipeSection">
+    <h2>خط إنتاج الأفلام</h2>
+    <div class="pipe">
+      <span>الفكرة</span><i>←</i><span>القصة</span><i>←</i><span>الإنتاج</span><i>←</i><span>المونتاج</span><i>←</i><span>المراجعة</span><i>←</i><span>المعاينة</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>مشتركين</span></div>
+      <div class="stat"><b>2,068</b><span>مشاهدة</span></div>
+      <div class="stat"><b>2</b><span>فيلم قصة منشور</span></div>
+      <div class="stat"><b>1</b><span>فيلم جديد كل يوم</span></div>
+    </div>
+    <p class="hint" style="text-align:center;margin-top:10px">فيلم النهاردة: "The Forgotten Anniversary" — جاهز للمعاينة، ومستني قرار المدير.</p>
+  </section>
+</main>
+<footer>Polly Productions — قناة Between Us — صُنع بحب، فيلم واحد كل يوم</footer>
+
+<!-- ===== Tour bar ===== -->
+<div class="tour-bar" id="tourBar">
+  <div class="tour-inner">
+    <div class="tour-top">
+      <span class="tour-step" id="tourStepLabel">خطوة 1 من 16</span>
+      <span class="tour-guest-chip" id="tourGuestChip"></span>
+      <button class="tour-btn ghost" id="tourHelpBtn">أنا تايه — ساعدني</button>
+    </div>
+    <div class="tour-progress"><i id="tourBarFill"></i></div>
+    <div class="tour-instruction" id="tourInstruction"></div>
+    <div class="drink-row" id="drinkRow">
+      <button class="tour-btn drink-btn" data-drink="شاي">شاي</button>
+      <button class="tour-btn drink-btn" data-drink="قهوة">قهوة</button>
+    </div>
+    <div class="massage-row" id="massageRow">
+      <button class="tour-btn" id="guestMassageYes" style="background:var(--coral);color:#fff">أيوه، عايز مساج</button>
+      <button class="tour-btn ghost" id="guestMassageNo">لا شكرًا</button>
+    </div>
+    <button class="tour-btn primary" id="tourNextBtn">التالي</button>
+  </div>
+</div>
+<button class="tour-help-float" id="tourHelpFloat">أنا تايه — ساعدني</button>
+<div class="toast" id="toast"></div>
+
+<!-- ===== Name gate ===== -->
+<div class="overlay" id="gateOverlay">
+  <div class="card">
+    <h3>أهلاً بيك في Polly Productions</h3>
+    <p>دي شركة صناعة قصص متحركة. اكتب اسمك وهناخدك في جولة مع المدير بنفسه.</p>
+    <p style="background:#fff3d6;border:2px dashed var(--gold);border-radius:12px;padding:8px 10px;font-weight:800">انت داخل كـ <b>ضيف</b> — مش من الفريق. ولونا هتهتم بيك طول الزيارة: تجيبلك شاي أو قهوة، ولو عايز مساج هي اللي تعملهولك.</p>
+    <input id="guestNameInput" type="text" value="John" maxlength="20">
+    <button class="big-btn" id="gateStartBtn">ابدأ الزيارة</button>
+  </div>
+</div>
+
+<!-- ===== Member card ===== -->
+<div class="overlay" id="memberOverlay">
+  <div class="card">
+    <button class="x" id="memberClose">✕</button>
+    <h3 id="memberCardName"></h3>
+    <p id="memberCardTitle" style="color:var(--muted);margin:0"></p>
+    <p id="memberCardDesc" style="margin-top:10px"></p>
+    <button class="big-btn" id="memberCardOk">تمام</button>
+  </div>
+</div>
+<script>
+/* ===== Team data ===== */
+const MEMBERS = [
+  {id:'sam',  name:'Sam',  ar:'سام',  title:'Story Writer — كاتب القصص',       color:'#2E6B4F', desc:'بيحوّل الفكرة لقصة ليها بداية وصراع ومفاجأة ونهاية حلوة.', replies:['تمام يا مدير، أنا بكتب المشهد الرابع دلوقتي.','القصة دي هتعجبك، فيها مفاجأة في الآخر.','عايزني أغيّر حاجة في القصة؟']},
+  {id:'max',  name:'Max',  ar:'ماكس', title:'Video Maker — صانع الفيديو',      color:'#2E8B8B', desc:'بيولّد مقاطع الفيديو ويظبط الحركة والإضاءة في كل مشهد.', replies:['تمام، أنا بظبط الإضاءة في المقطع التالت.','الفيديو بيتحرك حلو، متقلقش.','هخلص المقاطع وأبعتها لكيم.']},
+  {id:'kim',  name:'Kim',  ar:'كيم',  title:'Editor — المونتيرة',               color:'#FF7F6B', desc:'بتجمع المقاطع والموسيقى والنصوص في الفيلم النهائي.', replies:['تمام، المونتاج ماشي، بخلص التقطيع.','الموسيقى ظبطت مع المشاهد.','هبعتلك نسخة تشوفها لما أخلص.']},
+  {id:'bob',  name:'Bob',  ar:'بوب',  title:'Reviewer — المراجع',               color:'#7FA8C9', desc:'رئيس الجودة — مفيش فيلم يعدي من غير موافقته.', replies:['أنا براجع كل حاجة، مفيش غلطة هتعدي.','الفيلم محتاج تعديل صغير قبل ما يتنشر.','الجودة أولاً يا مدير.']},
+  {id:'amy',  name:'Amy',  ar:'ايمي', title:'Hook Analyst — محللة الهوك',       color:'#E8B86D', desc:'بتدور على أقوى بداية تخلي الناس تكمل الفيلم للآخر.', replies:['الهوك ده قوي، الناس هتكمل الفيلم.','عندي فكرة هوك أحسن للفيلم الجاي.','أول ثانيتين هما كل حاجة.']},
+  {id:'tim',  name:'Tim',  ar:'تيم',  title:'Analytics & Timing — التحليلات',   color:'#5b7fa6', desc:'بيشوف الأرقام وأحسن وقت للنشر.', replies:['الأرقام بتقول السبت الصبح أحسن وقت للنشر.','المشاهدات بتزيد شوية شوية.','هبعتلك تقرير الأرقام النهاردة.']},
+  {id:'joy',  name:'Joy',  ar:'جوي',  title:'Daily Reporter — المراسلة اليومية',color:'#b678c9', desc:'بتعمل التقرير اليومي عن القناة والاستوديو.', replies:['التقرير اليومي جاهز يا مدير.','هكتب كل حاجة حصلت النهاردة.','القناة ماشية كويس.']},
+  {id:'art',  name:'Art',  ar:'آرت',  title:'Design Director — مدير التصميم',   color:'#2b2b2b', desc:'مسؤول عن شكل كل حاجة في القناة — من اللوجو للأفلام.', replies:['التصميم لازم يبقى أشيك، أنا شغال عليه.','الألوان دي هتخلي القناة مميزة.','اللوجو الجديد هيعجبك.']},
+  {id:'may',  name:'May',  ar:'ماي',  title:'Brand Designer — مصممة الهوية',   color:'#d96a8b', desc:'اللوجو والبانر والصور المصغرة — شكل القناة كله.', replies:['اللوجو في الطريق، بختار الألوان.','البانر هيبقى أحلى بكتير.','عايز رأيك في التصميم الجديد؟']},
+  {id:'zoe',  name:'Zoe',  ar:'زوي',  title:'Character Designer — مصممة الشخصيات', color:'#8a6fd6', desc:'بتخلي آدم وليلى شكلهم ثابت في كل فيلم.', replies:['آدم وليلى شكلهم ثابت، متقلقش.','بظبط ملامح ليلى في المشهد الجديد.','الشخصيات لازم تفضل زي ما هي.']},
+];
+const LUNA = {id:'luna', name:'Luna', ar:'لونا', title:'سكرتيرة المدير', color:'#b678c9',
+  replies:['حاضر يا مدير! قهوتك جاهزة.','مواعيدك مرتبة، متقلقش.','عايز مساج؟ أنا جاهزة.']};
+const ALL = MEMBERS.concat([LUNA]);
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* ===== Team room ===== */
+const roomGrid = $('#roomGrid');
+MEMBERS.forEach(m => {
+  const d = document.createElement('div');
+  d.className = 'seat'; d.id = 'seat-' + m.id;
+  d.innerHTML = `<div class="bubble"></div><div class="status"></div>
+    <div class="avatar" style="background:${m.color}">${m.name[0]}</div>
+    <div class="sname">${m.name}</div><div class="stitle">${m.title}</div>
+    <div class="laptop-mini"><div class="scr"></div><div class="base"></div></div>`;
+  d.onclick = () => openMember(m);
+  roomGrid.appendChild(d);
+});
+function openMember(m){
+  $('#memberCardName').textContent = m.name + ' — ' + m.ar;
+  $('#memberCardTitle').textContent = m.title;
+  $('#memberCardDesc').textContent = m.desc;
+  $('#memberOverlay').classList.add('show');
+}
+$('#memberClose').onclick = () => $('#memberOverlay').classList.remove('show');
+$('#memberCardOk').onclick = () => $('#memberOverlay').classList.remove('show');
+$('#memberOverlay').addEventListener('click', e => { if(e.target.id==='memberOverlay') e.target.classList.remove('show'); });
+
+/* ===== Chat ===== */
+const chatLog = $('#chatLog');
+function addMsg(who, text, cls){
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.innerHTML = `<span class="who">${who}</span>${text}`;
+  chatLog.appendChild(d);
+  while(chatLog.children.length > 40) chatLog.removeChild(chatLog.firstChild);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+function showSeatBubble(member, text){
+  const seat = document.getElementById('seat-' + member.id);
+  if(seat){
+    const b = seat.querySelector('.bubble');
+    b.textContent = text; b.classList.add('show');
+    clearTimeout(seat._bt);
+    seat._bt = setTimeout(() => b.classList.remove('show'), 4200);
+    return;
+  }
+  if(member.id === 'luna') showLunaSpeech(text);
+}
+function showLunaSpeech(text){
+  const s = $('#lunaSpeech');
+  s.textContent = text; s.classList.add('show');
+  clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('show'), 4200);
+}
+let rotateIdx = 0, onBreak = {};
+function pickResponder(text){
+  const t = ' ' + text.toLowerCase() + ' ';
+  for(const m of ALL){
+    if(onBreak[m.id]) continue;
+    const latin = new RegExp('\\b' + m.name.toLowerCase() + '\\b');
+    if(latin.test(t) || text.includes(m.ar) || text.includes('إيمي') && m.id==='amy' || text.includes('ارت') && m.id==='art') return m;
+  }
+  const topics = [
+    [/قهوة|شاي|مساج|موعد|مواعيد|جدول|تذكير|ذكرني/, LUNA],
+    [/قصة|سيناريو|حكاية|مشهد/, MEMBERS[0]],
+    [/فيديو|مقطع|تصوير|توليد/, MEMBERS[1]],
+    [/مونتاج|تقطيع|تجميع/, MEMBERS[2]],
+    [/مراجعة|جودة|غلطة|خطأ/, MEMBERS[3]],
+    [/هوك|بداية|افتتاحية/, MEMBERS[4]],
+    [/أرقام|إحصائ|مشاهدات|نشر|وقت/, MEMBERS[5]],
+    [/تقرير/, MEMBERS[6]],
+    [/تصميم|شكل|ألوان/, MEMBERS[7]],
+    [/لوجو|بانر|مصغرة/, MEMBERS[8]],
+    [/شخصية|شخصيات|آدم|ليلى/, MEMBERS[9]],
+  ];
+  for(const [re, m] of topics) if(re.test(text) && !onBreak[m.id]) return m;
+  for(let i=0;i<ALL.length;i++){
+    const m = ALL[(rotateIdx + i) % ALL.length];
+    if(!onBreak[m.id]){ rotateIdx = (rotateIdx + i + 1) % ALL.length; return m; }
+  }
+  return MEMBERS[0];
+}
+async function bossReply(text){
+  const m = pickResponder(text);
+  await wait(900 + Math.random()*900);
+  const line = pick(m.replies);
+  addMsg(m.name + ' — ' + m.title.split(' — ')[0], line, 'them');
+  showSeatBubble(m, line);
+}
+function sendBoss(){
+  const inp = $('#bossInput');
+  const v = inp.value.trim();
+  if(!v) return;
+  addMsg('بولبول — المدير', v, 'boss');
+  inp.value = '';
+  bossReply(v);
+}
+$('#bossSend').onclick = sendBoss;
+$('#bossInput').addEventListener('keydown', e => { if(e.key === 'Enter') sendBoss(); });
+
+/* Team auto-chatter */
+const CHATTER = [
+  ['sam','القصة الجديدة فيها مفاجأة حلوة.'],['max','مستنيها عشان أبدأ المقاطع.'],
+  ['amy','الهوك ده هيخلي الناس تكمل الفيلم.'],['bob','بس لازم الجودة تبقى مظبوطة.'],
+  ['tim','السبت الصبح أحسن وقت للنشر.'],['joy','هكتبه في التقرير.'],
+  ['may','اللوجو الجديد شكله حلو.'],['art','لسه محتاج لمسة أخيرة.'],
+  ['kim','المونتاج قرب يخلص.'],['zoe','الشخصيات ثابتة، متقلقش.'],
+  ['luna','قهوة حد؟'],['sam','أنا عايز واحدة.'],
+  ['max','المقطع التالت طلع تحفة.'],['kim','ابعتوهولي وأنا أجمعه.'],
+  ['joy','التقرير اليومي جاهز.'],['tim','الأرقام بتتحسن شوية شوية.'],
+];
+let chatIdx = 0;
+function autoChat(){
+  const [id, text] = CHATTER[chatIdx % CHATTER.length]; chatIdx++;
+  const m = ALL.find(x => x.id === id);
+  addMsg(m.name + ' — ' + m.title.split(' — ')[0], text, 'them');
+  if(Math.random() < 0.5) showSeatBubble(m, text);
+  setTimeout(autoChat, 14000 + Math.random()*8000);
+}
+addMsg('النظام', 'الفريق وصل الشغل — يوم جديد في Polly Productions.', 'sys');
+addMsg('Sam — Story Writer', 'صباح الخير يا جماعة، القصة الجديدة جاهزة للمراجعة.', 'them');
+addMsg('Bob — Reviewer', 'هبص عليها دلوقتي، ولو تمام نبدأ الإنتاج.', 'them');
+setTimeout(autoChat, 12000);
+
+/* ===== Massage ===== */
+let massaging = false;
+async function runMassage(sceneEl, heartsEl, handsEl, speechEl, speechText, cls){
+  if(massaging) return;
+  massaging = true;
+  sceneEl.classList.add(cls);
+  heartsEl.classList.add('show'); handsEl.classList.add('show');
+  speechEl.textContent = speechText; speechEl.classList.add('show');
+  await wait(9000);
+  sceneEl.classList.remove(cls);
+  heartsEl.classList.remove('show'); handsEl.classList.remove('show');
+  speechEl.classList.remove('show');
+  massaging = false;
+}
+$('#bossMassageBtn').onclick = () => runMassage($('#officeScene'), $('#paulHearts'), $('#paulHands'), $('#paulSpeech'), 'المساج ده رهيب', 'massaging-boss');
+
+/* ===== Toast ===== */
+let toastT;
+function toast(text){
+  const t = $('#toast');
+  t.textContent = text; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ===== Visitor tour (16 steps) ===== */
+let guestName = 'John', tourStep = 0, drinkChoice = '', massageChoice = '', tourActive = false;
+const TOUR_STEPS = [
+  {id:'welcome', text:'أهلاً بيك في Polly Productions! دوس "التالي" عشان نبدأ الجولة.', target:null},
+  {id:'room', text:'دي الأوضة المفتوحة — الفريق كله شغال هنا على اللابتوبات.', target:'#roomSection'},
+];
+MEMBERS.forEach(m => {
+  TOUR_STEPS.push({id:'member-'+m.id, member:m, text:`ده ${m.name}، ${m.title.split(' — ')[1] || m.title}.`, target:'#seat-'+m.id});
+});
+TOUR_STEPS.push(
+  {id:'drink', text:'تحب تشرب إيه؟ اختار شاي أو قهوة — ولونا هتجيبهولك بنفسها لحد عندك.', target:'#drinkRow', needsDrink:true},
+  {id:'office', text:'دلوقتي هنقعد في مكتب المدير — اتفضل اقعد على كرسي الضيوف.', target:'#officeSection', showGuest:true},
+  {id:'luna', text:'دي لونا — هي اللي هتهتم بيك طول الزيارة: تجيبلك شاي أو قهوة، ولو عايز مساج هي اللي تعملهولك. تحب مساج؟', target:'#lunaFig', needsMassage:true},
+  {id:'end', text:'خلصت الجولة! المكتب كله قدامك — اتفرج براحتك.', target:null},
+);
+function clearFocus(){ $$('.tour-focus').forEach(el => el.classList.remove('tour-focus')); }
+function renderStep(){
+  const step = TOUR_STEPS[tourStep];
+  $('#tourStepLabel').textContent = `خطوة ${tourStep+1} من ${TOUR_STEPS.length}`;
+  $('#tourBarFill').style.width = ((tourStep+1)/TOUR_STEPS.length*100) + '%';
+  $('#tourInstruction').textContent = step.text;
+  clearFocus();
+  if(step.target){ const el = document.querySelector(step.target); if(el){ el.classList.add('tour-focus'); el.scrollIntoView({behavior:'smooth', block:'center'}); } }
+  $('#drinkRow').classList.toggle('show', !!step.needsDrink);
+  $('#massageRow').classList.toggle('show', !!step.needsMassage);
+  const next = $('#tourNextBtn');
+  next.style.display = '';
+  if(step.needsDrink) next.disabled = !drinkChoice;
+  else if(step.needsMassage) next.disabled = !massageChoice;
+  else next.disabled = false;
+  next.style.opacity = next.disabled ? .5 : 1;
+  if(step.id === 'end') next.textContent = 'خلصت الجولة';
+  else next.textContent = 'التالي';
+}
+function helpTour(){
+  const step = TOUR_STEPS[tourStep];
+  renderStep();
+  showLunaSpeech(`انت في خطوة ${tourStep+1} من ${TOUR_STEPS.length} — ${step.text}`);
+  addMsg('Luna — سكرتيرة المدير', `انت في خطوة ${tourStep+1} من ${TOUR_STEPS.length} — ${step.text}`, 'them');
+  toast(`خطوة ${tourStep+1} من ${TOUR_STEPS.length}: ${step.text}`);
+}
+$('#tourHelpBtn').onclick = helpTour;
+$('#tourHelpFloat').onclick = helpTour;
+$('#tourNextBtn').onclick = () => {
+  const step = TOUR_STEPS[tourStep];
+  if(step.needsDrink && !drinkChoice){ toast('اختار شاي أو قهوة الأول'); return; }
+  if(step.needsMassage && !massageChoice){ toast('اختار الأول: عايز مساج ولا لأ'); return; }
+  if(step.id === 'end'){ endTour(); return; }
+  tourStep++;
+  const next = TOUR_STEPS[tourStep];
+  if(next && next.showGuest) $('#guestChair').classList.add('show');
+  renderStep();
+};
+function endTour(){
+  tourActive = false;
+  $('#tourBar').classList.remove('show');
+  $('#tourHelpFloat').classList.remove('show');
+  clearFocus();
+  $('#guestBanner').innerHTML = `انت لسه ضيف يا ${guestName} — اتفرج براحتك في المكتب، ولونا موجودة لو احتجت شاي أو قهوة أو مساج <span class="guest-chip">ضيف</span>`;
+  toast('الجولة خلصت — اتفرج براحتك في المكتب');
+  addMsg('النظام', guestName + ' خلّص الجولة وبقى يتفرج على المكتب.', 'sys');
+}
+$$('.drink-btn').forEach(btn => {
+  btn.onclick = () => {
+    drinkChoice = btn.dataset.drink;
+    $$('.drink-btn').forEach(b => b.classList.toggle('picked', b === btn));
+    $('#tourNextBtn').disabled = false; $('#tourNextBtn').style.opacity = 1;
+    showLunaSpeech(`اتفضل الـ${drinkChoice} يا ${guestName}`);
+    addMsg('Luna — سكرتيرة المدير', `اتفضل الـ${drinkChoice} يا ${guestName}`, 'them');
+    toast(`لونا جابتلك ${drinkChoice}`);
+  };
+});
+$('#guestMassageYes').onclick = async () => {
+  massageChoice = 'yes';
+  $('#guestMassageYes').disabled = true; $('#guestMassageNo').disabled = true;
+  $('#guestChair').classList.add('show');
+  await runMassage($('#officeScene'), $('#johnHearts'), $('#johnHands'), $('#johnSpeech'), 'المساج ده رهيب', 'massaging-guest');
+  $('#tourNextBtn').disabled = false; $('#tourNextBtn').style.opacity = 1;
+  addMsg('Luna — سكرتيرة المدير', 'المساج خلص — اتمنى يكون عجبك يا ' + guestName, 'them');
+};
+$('#guestMassageNo').onclick = () => {
+  massageChoice = 'no';
+  $('#tourNextBtn').disabled = false; $('#tourNextBtn').style.opacity = 1;
+  toast('ماشي، نكمل الجولة');
+};
+function startTour(){
+  guestName = ($('#guestNameInput').value || 'John').trim();
+  $('#guestNameTag').textContent = guestName;
+  $('#gateOverlay').classList.remove('show');
+  tourActive = true; tourStep = 0; drinkChoice = ''; massageChoice = '';
+  $$('.drink-btn').forEach(b => b.classList.remove('picked'));
+  $('#guestMassageYes').disabled = false; $('#guestMassageNo').disabled = false;
+  $('#guestChair').classList.remove('show');
+  $('#guestBanner').innerHTML = `وضع الضيف — أهلاً بيك يا ${guestName}! انت داخل كـ <span class="guest-chip">ضيف</span> — مش من الفريق — ولونا هتهتم بيك: شاي أو قهوة ومساج لو عايز`;
+  $('#guestBanner').classList.add('show');
+  const chip = $('#tourGuestChip');
+  chip.textContent = 'ضيف: ' + guestName;
+  chip.classList.add('show');
+  $('#tourBar').classList.add('show');
+  $('#tourHelpFloat').classList.add('show');
+  addMsg('النظام', guestName + ' دخل المكتب كضيف وبدأ الجولة — لونا هتهتم بيه.', 'sys');
+  renderStep();
+}
+$('#gateStartBtn').onclick = startTour;
+$('#guestNameInput').addEventListener('keydown', e => { if(e.key === 'Enter') startTour(); });
+window.addEventListener('load', () => setTimeout(() => $('#gateOverlay').classList.add('show'), 600));
+
+/* ===== WhatsApp invite (shares THIS page's real URL) ===== */
+function inviteUrl(){
+  const url = location.href.split('#')[0];
+  const text = `يا صاحبي، دي شركتي Polly Productions — ادخل زورها من اللينك ده واكتب اسمك، وأنا همشي معاك وأعرفك على الفريق واحد واحد:\n${url}`;
+  return 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+$('#inviteBtn').onclick = () => window.open(inviteUrl(), '_blank');
+</script>
+</body>
+</html>
